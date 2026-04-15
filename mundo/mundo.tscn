@@ -1,0 +1,33 @@
+[gd_scene load_steps=6 format=3 uid="uid://c5pstfnek3s23"]
+
+[ext_resource type="PackedScene" uid="uid://dwpp2svgnktk6" path="res://Player/Player.tscn" id="1_qda3l"]
+[ext_resource type="Texture2D" uid="uid://nh1coumv58cy" path="res://mundo/CIELO-AZUL-scaled-1.jpg" id="2_plq2l"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_gb8mx"]
+panorama = ExtResource("2_plq2l")
+
+[sub_resource type="Sky" id="Sky_yp6t0"]
+sky_material = SubResource("PanoramaSkyMaterial_gb8mx")
+
+[sub_resource type="Environment" id="Environment_13030"]
+background_mode = 2
+sky = SubResource("Sky_yp6t0")
+
+[node name="Node3D" type="Node3D"]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="."]
+transform = Transform3D(5.228446, 0, 0, 0, 0.9999993, 0, 0, 0, 3.819695, 0, -0.5, 0)
+use_collision = true
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.9923578, 0.12339365, 0, -0.12339365, 0.9923578, 0, 0.47265375, 1.7361428)
+
+[node name="Node3D" parent="." instance=ExtResource("1_qda3l")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_13030")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="WorldEnvironment"]
+transform = Transform3D(1, 0, 0, 0, 0.8371655, 0.5469497, 0, -0.5469497, 0.8371655, 0, 0.7723558, 1.0008786)
+shadow_enabled = true
